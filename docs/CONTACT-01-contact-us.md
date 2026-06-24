@@ -125,3 +125,4 @@ npx shadcn@latest add separator
 ที่ไฟล์ @src/components/nav-menu.tsx
 
 ## ทดสอบ commit 
+ยะฮู้วววว
