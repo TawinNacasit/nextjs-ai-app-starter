@@ -123,3 +123,5 @@ npx shadcn@latest add separator
 
 ## หลังจากทำเสร็จแล้วให้เพิ่มเมนู "ติดต่อเรา"
 ที่ไฟล์ @src/components/nav-menu.tsx
+
+## ทดสอบ commit 
