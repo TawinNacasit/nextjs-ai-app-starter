@@ -46,20 +46,25 @@ export default function LoginForm() {
     },
   })
 
-  async function onSubmit(data: LoginFormValues) {
-        await authClient.signIn.email({
-          email: data.email,
-          password: data.password,
-         }, {
-            onSuccess: () => {
-              alert('เข้าระบบสำเร็จ');
-              router.replace('/');
-            },
-            onError: (ctx) => {
-              alert(JSON.stringify(ctx.error));
-            }
-         });
-  }
+   async function onSubmit(data: LoginFormValues) {
+         await authClient.signIn.email({
+           email: data.email,
+           password: data.password,
+          }, {
+             onSuccess: async () => {
+               const session = await authClient.getSession();
+               if ((session?.data?.user as any).role === 'admin') {
+                 router.replace('/dashboard');
+               } else {
+                 router.replace('/');
+               }
+             },
+             onError: (ctx) => {
+               alert(ctx.error.message || 'เกิดข้อผิดพลาดในการเข้าสู่ระบบ');
+             }
+          });
+   }
+
 
   return (
   <div className="min-h-screen flex items-center justify-center">

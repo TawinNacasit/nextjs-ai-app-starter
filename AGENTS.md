@@ -4,6 +4,10 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+# # Development Guidelines
+
+For TypeScript code style and best practices: @docs/typescript-guidelines.md
+
 # Commands
 
 - `npm run dev` — dev server at `http://localhost:3000`

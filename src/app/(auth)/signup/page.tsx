@@ -61,21 +61,22 @@ export default function RegisterForm() {
     },
   })
 
-  async function onSubmit(data: RegisterFormValues) {
-     await authClient.signUp.email({
-      name: data.name,
-      email: data.email,
-      password: data.password,
-     }, {
+    async function onSubmit(data: RegisterFormValues) {
+      await authClient.signUp.email({
+        email: data.email,
+        password: data.password,
+        name: data.name,
+      }, {
         onSuccess: () => {
           alert('สมัครสมาชิกสำเร็จ');
           router.replace('/login');
         },
         onError: (ctx) => {
-          alert(JSON.stringify(ctx.error));
+          alert(ctx.error.message || 'เกิดข้อผิดพลาดในการสมัครสมาชิก');
         }
-     });
-  }
+      });
+    }
+
 
   return (
   <div className="min-h-screen flex items-center justify-center">
