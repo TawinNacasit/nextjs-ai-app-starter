@@ -1,6 +1,24 @@
 {
   "version": 1,
   "skills": {
+    "deploy-docker-production": {
+      "source": "TawinNacasit/my-agent-skill-nt",
+      "sourceType": "github",
+      "skillPath": "skills/deploy-docker-production/SKILL.md",
+      "computedHash": "be5848037d25a3b7260b130be122dc4ac282c035f13e60c6c140ce86637d5301"
+    },
+    "git-commit-guide": {
+      "source": "TawinNacasit/my-agent-skill-nt",
+      "sourceType": "github",
+      "skillPath": "skills/git-commit-guide/SKILL.md",
+      "computedHash": "88f0ed32096098023f647be68d8656b2d53c44746694ba0c4cc6e92aa842a425"
+    },
+    "project-onboarding": {
+      "source": "TawinNacasit/my-agent-skill-nt",
+      "sourceType": "github",
+      "skillPath": "skills/project-onboarding/SKILL.md",
+      "computedHash": "6aa9f2df8b0db484c1f6a4f17b98e171e404b89a9dbcfd199d9b056579590f3c"
+    },
     "vercel-react-best-practices": {
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
