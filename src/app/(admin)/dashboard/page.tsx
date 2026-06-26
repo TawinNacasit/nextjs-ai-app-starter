@@ -22,7 +22,7 @@ function hasAdminRole(session: unknown): session is SessionWithRole {
   );
 }
 
-async function DashboardContent(): Promise<React.JSX.Element> {
+function DashboardContent(): React.JSX.Element {
   const requestHeaders = use(headers());
   const session = use(auth.api.getSession({ headers: requestHeaders }));
 

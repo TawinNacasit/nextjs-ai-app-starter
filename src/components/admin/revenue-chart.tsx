@@ -6,7 +6,6 @@ import {
   LineChart,
   ResponsiveContainer,
   Tooltip,
-  type TooltipProps,
   type TooltipContentProps,
   XAxis,
   YAxis,

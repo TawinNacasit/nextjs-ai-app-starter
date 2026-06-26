@@ -53,7 +53,7 @@ export default function LoginForm() {
           }, {
              onSuccess: async () => {
                const session = await authClient.getSession();
-               if ((session?.data?.user as any).role === 'admin') {
+               if (session?.data?.user?.role === 'admin') {
                  router.replace('/dashboard');
                } else {
                  router.replace('/');
