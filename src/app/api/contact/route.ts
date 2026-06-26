@@ -2,17 +2,16 @@ import { Resend } from 'resend';
 import { contactSchema } from '@/lib/validations/contact';
 import { NextResponse } from 'next/server';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function POST(req: Request) {
   try {
+    const resend = new Resend(process.env.RESEND_API_KEY);
     const body = await req.json();
     const result = contactSchema.safeParse(body);
 
     if (!result.success) {
       return NextResponse.json({ 
         success: false, 
-        error: result.error.errors[0].message 
+         error: result.error.issues[0].message 
       }, { status: 400 });
     }
 
@@ -23,7 +22,7 @@ export async function POST(req: Request) {
       to: process.env.CONTACT_RECEIVER_EMAIL || 'admin@example.com',
       subject: `New Contact Message from ${name}`,
       text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`,
-      reply_to: email,
+       replyTo: email,
     });
 
     return NextResponse.json({ success: true, data: {} });

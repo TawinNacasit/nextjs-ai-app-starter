@@ -7,6 +7,7 @@ import {
   ResponsiveContainer,
   Tooltip,
   type TooltipProps,
+  type TooltipContentProps,
   XAxis,
   YAxis,
 } from "recharts";
@@ -26,17 +27,14 @@ const thbFormatter = new Intl.NumberFormat("th-TH", {
   maximumFractionDigits: 0,
 });
 
-function RevenueTooltip({
-  active,
-  payload,
-  label,
-}: TooltipProps<number, string>): React.JSX.Element | null {
+function RevenueTooltip(props: Partial<TooltipContentProps<number, string>>): React.JSX.Element | null {
+  const { active, payload, label } = props;
   if (!active || !payload?.length) {
     return null;
   }
 
-  const revenue = payload.find((item) => item.dataKey === "revenue")?.value ?? 0;
-  const orders = payload.find((item) => item.dataKey === "orders")?.value ?? 0;
+  const revenue = payload.find((item) => item.dataKey === "revenue")?.value as number ?? 0;
+  const orders = payload.find((item) => item.dataKey === "orders")?.value as number ?? 0;
 
   return (
     <div className="rounded-lg border bg-background px-3 py-2 text-sm shadow-md">
